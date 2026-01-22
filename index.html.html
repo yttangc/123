@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>幼兒粵語識字遊戲</title>
+    <style>
+        /* CSS 樣式設計 */
+        body {
+            font-family: "Microsoft JhengHei", "Heiti TC", sans-serif;
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            /* 柔和的彩虹背景：使用粉嫩色系 */
+            background: linear-gradient(120deg, #a1c4fd 0%, #c2e9fb 20%, #ffecd2 40%, #fcb69f 60%, #ff9a9e 80%, #fecfef 100%);
+            background-size: 300% 300%;
+            animation: softRainbow 15s ease infinite;
+            overflow: hidden;
+            text-align: center;
+            user-select: none; /* 防止選取文字 */
+        }
+
+        /* 背景流動動畫 */
+        @keyframes softRainbow {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        h1 {
+            font-size: 3rem;
+            color: #555;
+            margin-bottom: 20px;
+        }
+
+        /* 顯示的大字 */
+        .big-word {
+            font-size: 9rem; /* 字體超大，方便小朋友看 */
+            font-weight: bold;
+            color: #333;
+            text-shadow: 3px 3px 0px rgba(255,255,255,0.5);
+            margin: 20px 0;
+            transition: color 0.3s;
+        }
+
+        .status {
+            font-size: 1.5rem;
+            color: #666;
+            margin-bottom: 10px;
+            min-height: 40px;
+        }
+
+        /* 開始按鈕 */
+        .start-btn {
+            background-color: #ff9a9e;
+            color: white;
+            border: none;
+            padding: 20px 60px;
+            font-size: 2.5rem;
+            border-radius: 60px;
+            cursor: pointer;
+            box-shadow: 0 6px 20px rgba(255, 154, 158, 0.4);
+            transition: transform 0.2s, background-color 0.2s;
+        }
+
+        .start-btn:hover {
+            transform: scale(1.05);
+            background-color: #ff758c;
+        }
+
+        /* 頁面切換控制 */
+        #game-screen, #end-screen {
+            display: none;
+        }
+
+        /* 麥克風提示 */
+        .mic-status {
+            font-size: 1.2rem;
+            margin-top: 10px;
+            color: #e67e22;
+            font-weight: bold;
+        }
+
+        /* 老師救援按鈕 */
+        .teacher-skip-btn {
+            margin-top: 60px;
+            padding: 12px 25px;
+            font-size: 1rem;
+            background-color: rgba(255, 255, 255, 0.5);
+            border: 2px solid #ccc;
+            border-radius: 10px;
+            color: #666;
+            cursor: pointer;
+        }
+        .teacher-skip-btn:hover {
+            background-color: white;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div id="start-screen">
+        <h1>粵語識字小遊戲</h1>
+        <div style="font-size: 5rem;">🌈</div>
+        <p style="font-size: 1.5rem; color: #666; margin-bottom: 40px;">老師請按下方按鈕開始</p>
+        <button class="start-btn" onclick="startGame()">開始遊戲</button>
+    </div>
+
+    <div id="game-screen">
+        <div id="status-text" class="status">小朋友，請大聲讀出：</div>
+        
+        <div id="word-display" class="big-word">準備中...</div>
+        
+        <div id="mic-hint" class="mic-status">🎤 聆聽中...</div>
+
+        <p id="progress-text" style="color:#777; margin-top:20px;">剩餘題目：9</p>
+
+        <button class="teacher-skip-btn" onclick="manualPass()">老師按此直接過關 (跳過)</button>
+    </div>
+
+    <div id="end-screen">
+        <div style="font-size: 6rem;">🎉</div>
+        <h1 style="font-size: 4rem;
